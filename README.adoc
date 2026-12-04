@@ -1,7 +1,9 @@
-= Spring Boot 6 Template Project
+= Spring 6 Template Project
+
+image:https://github.com/dboeckli/spring-6-project-template/actions/workflows/maven-build.yml/badge.svg["Maven Build",link="https://github.com/dboeckli/spring-6-project-template/actions/workflows/maven-build.yml"] image:https://img.shields.io/badge/License-MIT-yellow.svg["License: MIT",link="LICENSE"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-project-template&metric=alert_status["Quality Gate",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-project-template"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-project-template&metric=coverage["Coverage",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-project-template"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-project-template&metric=sqale_rating["Maintainability",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-project-template"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-project-template&metric=reliability_rating["Reliability",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-project-template"] image:https://sonarcloud.io/api/project_badges/measure?project=dboeckli_spring-6-project-template&metric=security_rating["Security",link="https://sonarcloud.io/summary/new_code?id=dboeckli_spring-6-project-template"]
 
 == Introduction
-This project serves as a template for Spring Boot 6 applications. It provides a solid foundation for quickly starting new Spring Boot projects with pre-configured settings and best practices.
+This project serves as a template for Spring 6 (Spring Boot 3.5) applications. It provides a solid foundation for quickly starting new Spring 6 projects with pre-configured settings and best practices.
 
 == Prerequisites
 * GitHub account
@@ -20,16 +22,14 @@ Allow the kit source (GitHub without cloning):
 
 [source,powershell]
 ----
-sbx settings set kit.allowedSources --% "[\"docker.io/\",\"codeberg.org/dboeckli/\"]"
+sbx settings set kit.allowedSources --% "[\"docker.io/\",\"github.com/dboeckli/\",\"codeberg.org/dboeckli/\"]"
 ----
 
 Start a new sandbox:
 
 [source,powershell]
 ----
-sbx run opencode `
-    --kit "git+https://codeberg.org/dboeckli/opencode-sandbox-kit.git#dir=opencode-agent" `
-    --template docker.io/domboeckli/sbx-opencode-tooling:latest `
+sbx run docker.io/domboeckli/sbx-opencode:latest `
     --skills=off `
     --static-mcp idea,k8s,docker `
     . `
@@ -228,3 +228,7 @@ Contributions to improve this template are welcome. Please follow the standard G
 . Commit your changes
 . Push to the branch
 . Create a new Pull Request
+
+== Credits
+
+Many thanks to John Thompson (https://github.com/springframeworkguru[@springframeworkguru], https://springframework.guru[springframework.guru]) for his excellent Spring Framework / Spring Boot courses on Udemy.
