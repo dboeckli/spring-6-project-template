@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Spring Boot 6 **project template** (Java 25) — a starting point for new Spring Boot projects with a
+Spring 6 (Spring Boot 3.5) **project template** (Java 25) — a starting point for new Spring Boot projects with a
 pre-configured build/CI/deploy setup. Single Maven module, groupId `ch.dboeckli.template`, package
 `ch.dboeckli.template`. App on port `8080`.
 
