@@ -4,9 +4,7 @@ run-name: >
 
 env:
   JAVA_VERSION: 25
-  # Use the committed CI settings (Maven Central mirror + GitHub Packages server).
-  # MAVEN_ARGS is picked up by every mvn invocation, including the version script.
-  MAVEN_ARGS: "-s ${{ github.workspace }}/.github/workflows/maven-settings.xml -Daether.connector.http.retryHandler.count=5"
+  MAVEN_ARGS: "-Daether.connector.http.retryHandler.count=5"
 
 on:
   push:
@@ -204,7 +202,7 @@ jobs:
             echo "::notice:: ### Build of Feature Branch ${BRANCH_NAME}. Version: $BRANCH_MVN_VERSION"
             mvn -B versions:set -e -DnewVersion="$BRANCH_MVN_VERSION"
           fi
-          mvn -B -e deploy
+          mvn -B -e deploy -s $GITHUB_WORKSPACE/settings.xml
 
       - name: Upload Test Reports
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -314,7 +312,7 @@ jobs:
             echo "::notice:: ### Build of Feature Branch ${BRANCH_NAME}. Version: $BRANCH_MVN_VERSION"
             mvn -B versions:set -e -DnewVersion="$BRANCH_MVN_VERSION"
           fi
-          mvn -B -e verify -Dskip.start.stop.springboot=true -Dskip.docker.build=true -Dskip.docker.publish=true
+          mvn -B -e verify -Dskip.start.stop.springboot=true -Dskip.docker.build=true -Dskip.docker.publish=true -s $GITHUB_WORKSPACE/settings.xml
 
       - name: Publish Test Results
         uses: EnricoMi/publish-unit-test-result-action@da5b7be67623cd59bbbd1a0ce4f022050a55605f # v2.26.0
@@ -343,6 +341,7 @@ jobs:
           
           if [[ "${BRANCH_NAME}" == "master" ||  "${BRANCH_NAME}" == "main" ]]; then
             mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                  -s $GITHUB_WORKSPACE/settings.xml \
                   -Dsonar.token=${SONAR_TOKEN} \
                   -Dsonar.host.url=https://sonarcloud.io \
                   -Dsonar.sourceEncoding=UTF-8 \
@@ -352,6 +351,7 @@ jobs:
           else
             mvn -B versions:set -e -DnewVersion="$BRANCH_MVN_VERSION"
             mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+                  -s $GITHUB_WORKSPACE/settings.xml \
                   -Dsonar.token=${SONAR_TOKEN} \
                   -Dsonar.host.url=https://sonarcloud.io \
                   -Dsonar.sourceEncoding=UTF-8 \
