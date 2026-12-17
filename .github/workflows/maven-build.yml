@@ -254,7 +254,7 @@ jobs:
 
   analyze:
     runs-on: ubuntu-latest
-    needs: [ setup ]
+    needs: [ setup, build ]
 
     permissions:
       contents: read
