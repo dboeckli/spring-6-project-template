@@ -35,7 +35,7 @@
     <repository>
       <id>github</id>
       <name>GitHub dboeckli Apache Maven Packages</name>
-      <url>https://maven.pkg.github.com/${project.organization.name}/${project.artifactId}</url>
+      <url>https://maven.pkg.github.com/dboeckli/spring-6-project-template</url>
     </repository>
   </distributionManagement>
 
@@ -160,7 +160,7 @@
             Configure maven settings of IntelliJ to use your personal settings.xml
             -->
       <id>github</id>
-      <url>https://maven.pkg.github.com/${project.organization.name}/${project.artifactId}</url>
+      <url>https://maven.pkg.github.com/dboeckli/spring-6-project-template</url>
     </repository>
   </repositories>
 
