@@ -66,7 +66,7 @@
     <spotless-maven-plugin.version>3.12.0</spotless-maven-plugin.version>
     <properties-maven-plugin.version>1.5.0</properties-maven-plugin.version>
     <exec-maven-plugin.version>3.8.0</exec-maven-plugin.version>
-    <merge-yaml-plugin.version>1.4</merge-yaml-plugin.version>
+    <merge-yaml-plugin.version>1.0.0</merge-yaml-plugin.version>
     <jacoco.version>0.8.16</jacoco.version>
 
     <!-- Testing -->
@@ -458,8 +458,8 @@
       </plugin>
 
       <plugin>
-        <groupId>cd.connect.maven</groupId>
-        <artifactId>merge-yaml-plugin</artifactId>
+        <groupId>io.github.dboeckli</groupId>
+        <artifactId>merge-yaml-maven-plugin</artifactId>
         <version>${merge-yaml-plugin.version}</version>
         <configuration>
           <indentSize>2</indentSize>
